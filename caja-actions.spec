@@ -5,11 +5,12 @@ Version:	1.28.0
 Release:	1
 License:	GPL v2+ (code), FDL v1.3+ (help)
 Group:		X11/Applications
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
+#Source0Download: https://github.com/mate-desktop/caja-actions/releases
+Source0:	https://github.com/mate-desktop/caja-actions/releases/download/v%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	814ecebe620b352f19235d69f59a6336
 URL:		https://wiki.mate-desktop.org/mate-desktop/components/caja-actions/
 BuildRequires:	autoconf >= 2.53
-BuildRequires:	automake >= 1:1.9
+BuildRequires:	automake >= 1:1.11
 BuildRequires:	caja-devel >= 1.17.1
 BuildRequires:	gettext-tools >= 0.19.8
 BuildRequires:	glib2-devel >= 1:2.66.0
@@ -27,13 +28,13 @@ BuildRequires:	xorg-lib-libSM-devel >= 1.0
 BuildRequires:	xz
 BuildRequires:	yelp-tools
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	caja >= 1.17.1
-Requires:	glib2 >= 1:2.66.0
-Requires:	gtk+3 >= 3.10
+Requires:	caja%{?_isa} >= 1.17.1
+Requires:	glib2%{?_isa} >= 1:2.66.0
+Requires:	gtk+3%{?_isa} >= 3.10
 Requires:	hicolor-icon-theme
-Requires:	libgtop >= 1:2.23.1
-Requires:	libxml2 >= 1:2.6
-Requires:	xorg-lib-libSM >= 1.0
+Requires:	libgtop%{?_isa} >= 1:2.23.1
+Requires:	libxml2%{?_isa} >= 1:2.6
+Requires:	xorg-lib-libSM%{?_isa} >= 1.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -50,7 +51,7 @@ rozwijane menu dla wybranych plików w zarządcy plików.
 Summary:	Caja-Actions extension interface
 Summary(pl.UTF-8):	Interfejs rozszerzeń Caja-Actions
 Group:		Development/Libraries
-Requires:	glib2-devel >= 1:2.66.0
+Requires:	glib2-devel%{?_isa} >= 1:2.66.0
 # doesn't require base
 
 %description devel
@@ -108,11 +109,11 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/caja-actions-new
 %attr(755,root,root) %{_bindir}/caja-actions-print
 %attr(755,root,root) %{_bindir}/caja-actions-run
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-actions-menu.so
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-actions-tracker.so
+%{_libdir}/caja/extensions-2.0/libcaja-actions-menu.so
+%{_libdir}/caja/extensions-2.0/libcaja-actions-tracker.so
 %dir %{_libdir}/caja-actions
-%attr(755,root,root) %{_libdir}/caja-actions/libna-core.so
-%attr(755,root,root) %{_libdir}/caja-actions/libna-io-desktop.so
+%{_libdir}/caja-actions/libna-core.so
+%{_libdir}/caja-actions/libna-io-desktop.so
 %if "%{_libexecdir}" != "%{_libdir}"
 %dir %{_libexecdir}/caja-actions
 %endif
